@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SUPER NEON BROS.</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="arcade-shell">
+    <div id="stage-frame">
+      <canvas id="game-canvas" width="512" height="288" aria-label="Super Neon Bros game screen"></canvas>
+
+      <!-- CRT / subtle scanline toggleable overlay -->
+      <div id="crt-overlay" class="hidden" aria-hidden="true"></div>
+
+      <!-- Top-right quick utility bar -->
+      <div id="top-controls">
+        <button id="btn-mute" class="icon-btn" title="Toggle Audio (M)" aria-label="Toggle Audio">🔊</button>
+        <button id="btn-crt" class="icon-btn" title="Toggle Retro Scanlines (C)" aria-label="Toggle Retro Scanlines">📺</button>
+        <button id="btn-pause" class="icon-btn" title="Pause (P)" aria-label="Pause">⏸</button>
+      </div>
+
+      <!-- Title Overlay -->
+      <div id="overlay-title" class="overlay visible">
+        <div class="title-card">
+          <div class="title-badge">WORLD 1 EDITION</div>
+          <h1 class="game-logo">
+            <span class="logo-super">SUPER</span>
+            <span class="logo-neon">NEON</span>
+            <span class="logo-bros">BROS.</span>
+          </h1>
+          <p class="subtitle">Classic Jump &amp; Run Action &middot; 3 Handcrafted Worlds + Secret Warp</p>
+
+          <div class="menu-actions">
+            <button id="btn-start" class="arcade-btn primary">▶ START GAME</button>
+            <div class="level-select-row">
+              <button class="arcade-btn small level-btn active" data-level="0">1-1 OVERWORLD</button>
+              <button class="arcade-btn small level-btn" data-level="1">1-2 CAVERN</button>
+              <button class="arcade-btn small level-btn" data-level="2">1-3 FORTRESS</button>
+            </div>
+          </div>
+
+          <div class="high-score-banner">
+            HIGH SCORE: <span id="title-highscore">000000</span>
+          </div>
+
+          <div class="controls-grid">
+            <div><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd> Move</div>
+            <div><kbd>Space</kbd> / <kbd>W</kbd> / <kbd>Z</kbd> Jump</div>
+            <div><kbd>Shift</kbd> / <kbd>X</kbd> Run &amp; Fireball</div>
+            <div><kbd>↓</kbd> / <kbd>S</kbd> Crouch / Enter Pipe</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="overlay-pause" class="overlay">
+        <div class="modal-card">
+          <h2>PAUSED</h2>
+          <div class="modal-actions">
+            <button id="btn-resume" class="arcade-btn primary">RESUME</button>
+            <button id="btn-restart-level" class="arcade-btn">RESTART WORLD</button>
+            <button id="btn-quit-title" class="arcade-btn">TITLE SCREEN</button>
+          </div>
+          <p class="hint-line">Press <kbd>P</kbd> or <kbd>Esc</kbd> to resume &middot; <kbd>M</kbd> to mute</p>
+        </div>
+      </div>
+
+      <!-- Game Over / Victory Overlay -->
+      <div id="overlay-end" class="overlay">
+        <div class="modal-card">
+          <h2 id="end-title">GAME OVER</h2>
+          <p id="end-subtitle" class="end-subtitle"></p>
+          <div class="end-stats">
+            <div class="stat-box">
+              <span class="stat-label">SCORE</span>
+              <span id="end-score" class="stat-value">000000</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">COINS</span>
+              <span id="end-coins" class="stat-value">00</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">BEST</span>
+              <span id="end-best" class="stat-value">000000</span>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-play-again" class="arcade-btn primary">PLAY AGAIN</button>
+            <button id="btn-end-title" class="arcade-btn">TITLE SCREEN</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile / Touch Controls -->
+      <div id="touch-controls" aria-hidden="true">
+        <div class="touch-dpad">
+          <button class="touch-btn" data-key="left">◀</button>
+          <button class="touch-btn" data-key="down">▼</button>
+          <button class="touch-btn" data-key="right">▶</button>
+        </div>
+        <div class="touch-actions">
+          <button class="touch-btn action-b" data-key="run">B</button>
+          <button class="touch-btn action-a" data-key="jump">A</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="src/audio.js"></script>
+  <script defer src="src/sprites.js"></script>
+  <script defer src="src/levels.js"></script>
+  <script defer src="src/entities.js"></script>
+  <script defer src="src/renderer.js"></script>
+  <script defer src="src/game.js"></script>
+</body>
+</html>
